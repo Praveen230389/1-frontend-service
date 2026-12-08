@@ -1,6 +1,6 @@
 FROM nginx:1.27-alpine
 
-RUN rm -f /etc/nginx/conf.d/default.conf
+RUN apk upgrade --no-cache && rm -f /etc/nginx/conf.d/default.conf
 COPY nginx.conf /etc/nginx/nginx.conf
 COPY app/index.html /usr/share/nginx/html/index.html
 
